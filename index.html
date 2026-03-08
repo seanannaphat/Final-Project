@@ -1,0 +1,1917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ThaiTrip Planner - Your Perfect Thailand Journey</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ปุ่ม View Details / View Menu / Agoda ในหมวด Static */
+        .btn-view-static, .btn-agoda {
+            width: 100%;
+            background: var(--sage-green);
+            color: white;
+            border: none;
+            font-weight: 700;
+            padding: 12px 24px;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-view-static:hover, .btn-agoda:hover { background: var(--sage-dark); }
+        .btn-agoda { background: #0071c2; } /* สีน้ำเงินสไตล์เว็บจองที่พัก */
+        .btn-agoda:hover { background: #005999; }
+    </style>
+</head>
+<body>
+    <div class="thai-pattern-top"></div>
+    
+    <nav class="nav-container" id="navbar">
+        <div class="nav-inner">
+            <a href="#" class="logo">
+                <svg class="logo-icon" viewBox="0 0 40 40" fill="none">
+                    <path d="M20 2L8 38h24L20 2z" stroke="currentColor" stroke-width="2" fill="none"/>
+                    <circle cx="20" cy="18" r="6" fill="currentColor" opacity="0.3"/>
+                    <path d="M14 28h12" stroke="currentColor" stroke-width="2"/>
+                </svg>
+                <span>ThaiTrip Planner</span>
+            </a>
+            
+            <div class="nav-menu" id="navMenu">
+                <a href="#destinations" class="nav-link">Destinations</a>
+                <a href="#hotels" class="nav-link">Hotels</a>
+                <a href="#restaurants" class="nav-link">Restaurants</a>
+                <a href="#attractions" class="nav-link">Attractions</a>
+                <a href="#trip-planner" class="nav-link">Plan Trip</a>
+            </div>
+            
+            <div class="nav-actions">
+                <button class="btn-sign-in" id="navAuthBtn" onclick="openAuthModal()">Sign In</button>
+                <button class="btn-book" onclick="scrollToPlanner()">Book Now</button>
+            </div>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-bg">
+            <div class="hero-overlay"></div>
+            <div class="floating-elements">
+                <div class="palm-leaf palm-1"></div>
+                <div class="palm-leaf palm-2"></div>
+                <div class="palm-leaf palm-3"></div>
+            </div>
+        </div>
+        
+        <div class="hero-content">
+            <div class="hero-text reveal-up">
+                <span class="hero-tag">Welcome to the Land of Smiles</span>
+                <h1 class="hero-title">Plan Your Perfect Trip to Thailand</h1>
+                <p class="hero-subtitle">Discover authentic Thai culture, breathtaking temples, pristine beaches, and unforgettable culinary experiences.</p>
+            </div>
+            
+            <div class="hero-cta-wrapper reveal-up delay-1">
+                <button class="btn-hero-cta" onclick="scrollToPlanner()">
+                    <span>Start Planning Your Trip</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        
+        <div class="scroll-indicator">
+            <span>Scroll to explore</span>
+            <div class="scroll-arrow"></div>
+        </div>
+    </section>
+
+    <section class="destinations" id="destinations">
+        <div class="section-container">
+            <div class="section-header reveal-up">
+                <span class="section-tag">Explore Thailand</span>
+                <h2 class="section-title">Popular Destinations</h2>
+                <p class="section-desc">From vibrant cities to serene islands, discover the most beloved places in Thailand</p>
+            </div>
+            
+            <div class="destinations-grid">
+                <div class="destination-card large reveal-up" onclick="selectDestination('bangkok')">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1508009603885-50cf7c579365?w=800&q=80" alt="Bangkok">
+                        <div class="card-overlay"></div>
+                    </div>
+                    <div class="card-content">
+                        <span class="card-tag">Capital City</span>
+                        <h3>Bangkok</h3>
+                        <p>Experience the vibrant energy of Thailand's capital with its magnificent temples, bustling markets, and world-class street food.</p>
+                        <button class="btn-explore">
+                            <span>Explore</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M5 12h14M12 5l7 7-7 7"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="destination-card reveal-up delay-1" onclick="selectDestination('chiangmai')">
+                    <div class="card-image">
+                        <img src="https://plus.unsplash.com/premium_photo-1661929242720-140374d97c94?w=1000&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8Y2hpYW5nJTIwbWFpfGVufDB8fDB8fHww" alt="Chiang Mai">
+                        <div class="card-overlay"></div>
+                    </div>
+                    <div class="card-content">
+                        <span class="card-tag">Northern Gem</span>
+                        <h3>Chiang Mai</h3>
+                        <p>Ancient temples, lush mountains, and rich Lanna culture await in this charming northern city.</p>
+                        <button class="btn-explore">
+                            <span>Explore</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M5 12h14M12 5l7 7-7 7"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="destination-card reveal-up delay-2" onclick="selectDestination('phuket')">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1589394815804-964ed0be2eb5?w=600&q=80" alt="Phuket">
+                        <div class="card-overlay"></div>
+                    </div>
+                    <div class="card-content">
+                        <span class="card-tag">Island Paradise</span>
+                        <h3>Phuket</h3>
+                        <p>Thailand's largest island offers stunning beaches, vibrant nightlife, and incredible diving spots.</p>
+                        <button class="btn-explore">
+                            <span>Explore</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M5 12h14M12 5l7 7-7 7"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="destination-card reveal-up delay-3" onclick="selectDestination('krabi')">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=600&q=80" alt="Krabi">
+                        <div class="card-overlay"></div>
+                    </div>
+                    <div class="card-content">
+                        <span class="card-tag">Coastal Beauty</span>
+                        <h3>Krabi</h3>
+                        <p>Dramatic limestone cliffs, emerald waters, and access to stunning Phi Phi Islands.</p>
+                        <button class="btn-explore">
+                            <span>Explore</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M5 12h14M12 5l7 7-7 7"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="destination-card reveal-up delay-4" onclick="selectDestination('kohsamui')">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1537956965359-7573183d1f57?w=600&q=80" alt="Koh Samui">
+                        <div class="card-overlay"></div>
+                    </div>
+                    <div class="card-content">
+                        <span class="card-tag">Tropical Haven</span>
+                        <h3>Koh Samui</h3>
+                        <p>Palm-fringed beaches, coconut groves, and luxury resorts on this tropical island gem.</p>
+                        <button class="btn-explore">
+                            <span>Explore</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M5 12h14M12 5l7 7-7 7"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="trip-planner-section" id="trip-planner">
+        <div class="section-container">
+            <div class="section-header center reveal-up">
+                <span class="section-tag">Plan Your Adventure</span>
+                <h2 class="section-title">Custom Trip Planner</h2>
+                <p class="section-desc">Tell us your preferences and we'll create the perfect Thailand itinerary for you</p>
+            </div>
+            
+            <div class="planner-wrapper reveal-up">
+                <div class="planner-form-container">
+                    <div class="planner-progress">
+                        <div class="progress-step active" data-step="1">
+                            <div class="step-circle">1</div>
+                            <span>Details</span>
+                        </div>
+                        <div class="progress-line"></div>
+                        <div class="progress-step" data-step="2">
+                            <div class="step-circle">2</div>
+                            <span>Preferences</span>
+                        </div>
+                        <div class="progress-line"></div>
+                        <div class="progress-step" data-step="3">
+                            <div class="step-circle">3</div>
+                            <span>Generate</span>
+                        </div>
+                    </div>
+                    
+                    <div class="planner-step active" id="step1">
+                        <h3 class="step-title">Trip Details</h3>
+                        <p class="step-subtitle">Let's start with the basics</p>
+                        
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label>Destination</label>
+                                <div class="select-wrapper">
+                                    <select id="plannerDestination">
+                                        <option value="">Select your destination</option>
+                                        <option value="bangkok">Bangkok</option>
+                                        <option value="chiangmai">Chiang Mai</option>
+                                        <option value="phuket">Phuket</option>
+                                        <option value="krabi">Krabi</option>
+                                        <option value="kohsamui">Koh Samui</option>
+                                        <option value="pattaya">Pattaya</option>
+                                        <option value="ayutthaya">Ayutthaya</option>
+                                    </select>
+                                    <svg class="select-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M6 9l6 6 6-6"/>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row two-col">
+                            <div class="form-field">
+                                <label>Start Date</label>
+                                <input type="date" id="plannerStartDate">
+                            </div>
+                            <div class="form-field">
+                                <label>End Date</label>
+                                <input type="date" id="plannerEndDate">
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label>Number of Travelers</label>
+                                <div class="travelers-counter">
+                                    <button type="button" class="counter-btn" onclick="updateTravelers(-1)">-</button>
+                                    <span id="travelersCount">2</span>
+                                    <button type="button" class="counter-btn" onclick="updateTravelers(1)">+</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="step-buttons">
+                            <button type="button" class="btn-next-step" onclick="nextStep(2)">
+                                Continue
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="planner-step" id="step2">
+                        <h3 class="step-title">Travel Preferences</h3>
+                        <p class="step-subtitle">Help us personalize your experience</p>
+                        
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label>Budget Level</label>
+                                <div class="budget-selector">
+                                    <div class="budget-option" data-value="budget" onclick="selectBudget('budget')">
+                                        <div class="budget-icon">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <circle cx="12" cy="12" r="10"/>
+                                                <path d="M12 6v6l4 2"/>
+                                            </svg>
+                                        </div>
+                                        <span class="budget-label">Budget</span>
+                                        <span class="budget-desc">$30-50/day</span>
+                                    </div>
+                                    <div class="budget-option active" data-value="standard" onclick="selectBudget('standard')">
+                                        <div class="budget-icon">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                            </svg>
+                                        </div>
+                                        <span class="budget-label">Standard</span>
+                                        <span class="budget-desc">$50-150/day</span>
+                                    </div>
+                                    <div class="budget-option" data-value="luxury" onclick="selectBudget('luxury')">
+                                        <div class="budget-icon">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                                            </svg>
+                                        </div>
+                                        <span class="budget-label">Luxury</span>
+                                        <span class="budget-desc">$150+/day</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label>Travel Style (Select all that apply)</label>
+                                <div class="style-selector">
+                                    <div class="style-option" data-value="culture" onclick="toggleStyle(this)">
+                                        <div class="style-icon">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <path d="M3 21h18M9 8h1M9 12h1M9 16h1M14 8h1M14 12h1M14 16h1M5 21V5a2 2 0 012-2h10a2 2 0 012 2v16"/>
+                                            </svg>
+                                        </div>
+                                        <span>Culture</span>
+                                        <div class="style-check">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                                <path d="M20 6L9 17l-5-5"/>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                    <div class="style-option" data-value="nature" onclick="toggleStyle(this)">
+                                        <div class="style-icon">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <path d="M12 22c4-4 8-7.582 8-12a8 8 0 10-16 0c0 4.418 4 8 8 12z"/>
+                                                <path d="M12 12a2 2 0 100-4 2 2 0 000 4z"/>
+                                            </svg>
+                                        </div>
+                                        <span>Nature</span>
+                                        <div class="style-check">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                                <path d="M20 6L9 17l-5-5"/>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                    <div class="style-option" data-value="food" onclick="toggleStyle(this)">
+                                        <div class="style-icon">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <path d="M18 8h1a4 4 0 010 8h-1M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/>
+                                                <line x1="6" y1="1" x2="6" y2="4"/>
+                                                <line x1="10" y1="1" x2="10" y2="4"/>
+                                                <line x1="14" y1="1" x2="14" y2="4"/>
+                                            </svg>
+                                        </div>
+                                        <span>Food</span>
+                                        <div class="style-check">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                                <path d="M20 6L9 17l-5-5"/>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                    <div class="style-option" data-value="relaxation" onclick="toggleStyle(this)">
+                                        <div class="style-icon">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <circle cx="12" cy="12" r="10"/>
+                                                <path d="M8 14s1.5 2 4 2 4-2 4-2"/>
+                                                <line x1="9" y1="9" x2="9.01" y2="9"/>
+                                                <line x1="15" y1="9" x2="15.01" y2="9"/>
+                                            </svg>
+                                        </div>
+                                        <span>Relaxation</span>
+                                        <div class="style-check">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                                <path d="M20 6L9 17l-5-5"/>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="step-buttons">
+                            <button type="button" class="btn-back-step" onclick="prevStep(1)">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M19 12H5M12 19l-7-7 7-7"/>
+                                </svg>
+                                Back
+                            </button>
+                            <button type="button" class="btn-next-step" onclick="generateItinerary()">
+                                Generate Itinerary
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="planner-step" id="step3">
+                        <div class="loading-state">
+                            <div class="loading-spinner"></div>
+                            <h3>Creating Your Perfect Itinerary</h3>
+                            <p>Analyzing destinations, finding best hotels, and curating experiences...</p>
+                            <div class="loading-progress">
+                                <div class="loading-bar"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="itinerary-results" id="itineraryResults" style="display: none;">
+                <div class="results-header">
+                    <div class="results-info">
+                        <h2>Your Thailand Adventure</h2>
+                        <p id="tripSummary"></p>
+                    </div>
+                    <div class="results-actions">
+                        <button class="btn-download" onclick="downloadItinerary()">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+                            </svg>
+                            Download PDF
+                        </button>
+                        <button class="btn-share" onclick="shareItinerary()">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="18" cy="5" r="3"/>
+                                <circle cx="6" cy="12" r="3"/>
+                                <circle cx="18" cy="19" r="3"/>
+                                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+                                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+                            </svg>
+                            Share
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="results-tabs">
+                    <button class="tab-btn active" onclick="switchTab(event, 'overview')">Overview</button>
+                    <button class="tab-btn" onclick="switchTab(event, 'daybyday')">Day by Day</button>
+                    <button class="tab-btn" onclick="switchTab(event, 'hotels-tab')">Hotels</button>
+                    <button class="tab-btn" onclick="switchTab(event, 'restaurants-tab')">Restaurants</button>
+                    <button class="tab-btn" onclick="switchTab(event, 'attractions-tab')">Attractions</button>
+                </div>
+                
+                <div class="tab-content active" id="overview">
+                    <div class="overview-grid">
+                        <div class="overview-card">
+                            <div class="overview-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                                    <line x1="16" y1="2" x2="16" y2="6"/>
+                                    <line x1="8" y1="2" x2="8" y2="6"/>
+                                    <line x1="3" y1="10" x2="21" y2="10"/>
+                                </svg>
+                            </div>
+                            <div class="overview-content">
+                                <span class="overview-value" id="tripDays">5</span>
+                                <span class="overview-label">Days</span>
+                            </div>
+                        </div>
+                        <div class="overview-card">
+                            <div class="overview-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                    <circle cx="9" cy="7" r="4"/>
+                                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                                </svg>
+                            </div>
+                            <div class="overview-content">
+                                <span class="overview-value" id="tripTravelers">2</span>
+                                <span class="overview-label">Travelers</span>
+                            </div>
+                        </div>
+                        <div class="overview-card">
+                            <div class="overview-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="12" y1="1" x2="12" y2="23"/>
+                                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                                </svg>
+                            </div>
+                            <div class="overview-content">
+                                <span class="overview-value" id="tripBudget">$750</span>
+                                <span class="overview-label">Est. Budget</span>
+                            </div>
+                        </div>
+                        <div class="overview-card">
+                            <div class="overview-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                                </svg>
+                            </div>
+                            <div class="overview-content">
+                                <span class="overview-value" id="tripHighlights">8</span>
+                                <span class="overview-label">Highlights</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="trip-styles-tags" id="styleTags"></div>
+                </div>
+                
+                <div class="tab-content" id="daybyday">
+                    <div class="daybyday-timeline" id="dayByDayContent">
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="hotels-tab">
+                    <div class="results-grid" id="hotelsResults">
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="restaurants-tab">
+                    <div class="results-grid" id="restaurantsResults">
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="attractions-tab">
+                    <div class="results-grid attractions-grid-results" id="attractionsResults">
+                    </div>
+                </div>
+                
+                <div class="results-footer">
+                    <button class="btn-edit-itinerary" onclick="editItinerary()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                        </svg>
+                        Edit Preferences
+                    </button>
+                    <button class="btn-book-trip">
+                        Book This Trip
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="hotels" id="hotels">
+        <div class="section-container">
+            <div class="section-header reveal-up">
+                <span class="section-tag">Stay in Comfort</span>
+                <h2 class="section-title">Recommended Hotels</h2>
+                <p class="section-desc">Handpicked accommodations for every style and budget</p>
+            </div>
+            
+            <div class="hotels-grid">
+                <div class="hotel-card reveal-up">
+                    <div class="hotel-image">
+                        <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/308597979.jpg?k=646570d44111d4cddb586205b15adf3e84ab0002bd4e8a23ddd7b4dc089bca20&o=" alt="The Siam Hotel">
+                        <div class="hotel-badge">Featured</div>
+                    </div>
+                    <div class="hotel-content">
+                        <div class="hotel-location">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            <span>Bangkok</span>
+                        </div>
+                        <h3>The Siam Hotel</h3>
+                        <div class="hotel-rating">
+                            <div class="stars">
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            </div>
+                            <span class="rating-text">4.9 (328 reviews)</span>
+                        </div>
+                        <div class="hotel-price">
+                            <span class="price">$450</span>
+                            <span class="per-night">/ night</span>
+                        </div>
+                        <button class="btn-agoda" onclick="window.open('https://www.agoda.com/th-th/the-siam/hotel/bangkok-th.html', '_blank')">
+                            Book on Agoda
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="hotel-card reveal-up delay-1">
+                    <div class="hotel-image">
+                        <img src="https://res.cloudinary.com/pillarshotels/image/upload/w_800/f_auto,q_auto/web/cms/resources/slides/pool1141-1-w1440h810@2x.jpg" alt="137 Pillars House">
+                    </div>
+                    <div class="hotel-content">
+                        <div class="hotel-location">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            <span>Chiang Mai</span>
+                        </div>
+                        <h3>137 Pillars House</h3>
+                        <div class="hotel-rating">
+                            <div class="stars">
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            </div>
+                            <span class="rating-text">4.8 (256 reviews)</span>
+                        </div>
+                        <div class="hotel-price">
+                            <span class="price">$320</span>
+                            <span class="per-night">/ night</span>
+                        </div>
+                        <button class="btn-agoda" onclick="window.open('https://www.agoda.com/th-th/137-pillars-house/hotel/chiang-mai-th.html', '_blank')">
+                            Book on Agoda
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="hotel-card reveal-up delay-2">
+                    <div class="hotel-image">
+                        <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/28/6e/05/fb/the-habita.jpg?w=900&h=500&s=1" alt="Sri Panwa">
+                        <div class="hotel-badge best-value">Best Value</div>
+                    </div>
+                    <div class="hotel-content">
+                        <div class="hotel-location">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            <span>Phuket</span>
+                        </div>
+                        <h3>Sri Panwa</h3>
+                        <div class="hotel-rating">
+                            <div class="stars">
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            </div>
+                            <span class="rating-text">4.7 (412 reviews)</span>
+                        </div>
+                        <div class="hotel-price">
+                            <span class="price">$280</span>
+                            <span class="per-night">/ night</span>
+                        </div>
+                        <button class="btn-agoda" onclick="window.open('https://www.agoda.com/th-th/sri-panwa-phuket-luxury-pool-villa-hotel/hotel/phuket-th.html', '_blank')">
+                            Book on Agoda
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="view-all reveal-up">
+                <button class="btn-outline" onclick="Swal.fire({ icon: 'info', title: 'Coming Soon', text: '🚀 Viewing all hotels system coming soon!', confirmButtonColor: '#8B9A6D' })">
+                    View All Hotels
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section class="restaurants" id="restaurants">
+        <div class="section-container">
+            <div class="section-header reveal-up">
+                <span class="section-tag">Culinary Journey</span>
+                <h2 class="section-title">Restaurants in Thailand</h2>
+                <p class="section-desc">Taste authentic Thai cuisine and international flavors</p>
+            </div>
+            
+            <div class="restaurants-grid">
+                <div class="restaurant-card reveal-up">
+                    <div class="restaurant-image">
+                        <img src="https://www.bkkmenu.com/files/2020/09/GagganAnand-1.jpg" alt="Gaggan">
+                    </div>
+                    <div class="restaurant-content">
+                        <div class="cuisine-tag">Thai Progressive</div>
+                        <h3>Gaggan</h3>
+                        <p class="restaurant-desc">Award-winning progressive Indian cuisine with Thai influences</p>
+                        <div class="restaurant-meta">
+                            <div class="rating">
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                <span>4.9</span>
+                            </div>
+                            <div class="price-range"><span>$$$</span></div>
+                        </div>
+                        <button class="btn-view-static" onclick="Swal.fire({ icon: 'info', title: 'Menu & Reviews', text: 'Restaurant menu and customer reviews coming soon.', confirmButtonColor: '#8B9A6D' })">View Menu</button>
+                    </div>
+                </div>
+                
+                <div class="restaurant-card reveal-up delay-1">
+                    <div class="restaurant-image">
+                        <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/09/ce/23/88/the-house-food-kitchen.jpg?w=900&h=500&s=1" alt="The House by Ginger">
+                    </div>
+                    <div class="restaurant-content">
+                        <div class="cuisine-tag">Thai Contemporary</div>
+                        <h3>The House by Ginger</h3>
+                        <p class="restaurant-desc">A Michelin-recognized restaurant offering homestyle Thai cuisine in a beautifully decorated vintage setting</p>
+                        <div class="restaurant-meta">
+                            <div class="rating">
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                <span>4.7</span>
+                            </div>
+                            <div class="price-range"><span>$$$</span></div>
+                        </div>
+                        <button class="btn-view-static" onclick="Swal.fire({ icon: 'info', title: 'Menu & Reviews', text: 'Restaurant menu and customer reviews coming soon.', confirmButtonColor: '#8B9A6D' })">View Menu</button>
+                    </div>
+                </div>
+                
+                <div class="restaurant-card reveal-up delay-2">
+                    <div class="restaurant-image">
+                        <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1d/4d/24/e9/the-restaurant.jpg?w=900&h=500&s=1" alt="Street Food">
+                    </div>
+                    <div class="restaurant-content">
+                        <div class="cuisine-tag">Street Food</div>
+                        <h3>Jay Fai</h3>
+                        <p class="restaurant-desc">Legendary street food stall with Michelin recognition for crab omelets</p>
+                        <div class="restaurant-meta">
+                            <div class="rating">
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                <span>4.8</span>
+                            </div>
+                            <div class="price-range"><span>$$</span></div>
+                        </div>
+                        <button class="btn-view-static" onclick="Swal.fire({ icon: 'info', title: 'Menu & Reviews', text: 'Restaurant menu and customer reviews coming soon.', confirmButtonColor: '#8B9A6D' })">View Menu</button>
+                    </div>
+                </div>
+                
+                <div class="restaurant-card reveal-up delay-3">
+                    <div class="restaurant-image">
+                        <img src="https://www.bkkmenu.com/files/sharer/bolan.jpg?v=1768760642" alt="Bo.lan">
+                    </div>
+                    <div class="restaurant-content">
+                        <div class="cuisine-tag">Traditional Thai</div>
+                        <h3>Bo.lan</h3>
+                        <p class="restaurant-desc">Authentic Thai cuisine focusing on traditional recipes and techniques</p>
+                        <div class="restaurant-meta">
+                            <div class="rating">
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                <span>4.6</span>
+                            </div>
+                            <div class="price-range"><span>$$$</span></div>
+                        </div>
+                        <button class="btn-view-static" onclick="Swal.fire({ icon: 'info', title: 'Menu & Reviews', text: 'Restaurant menu and customer reviews coming soon.', confirmButtonColor: '#8B9A6D' })">View Menu</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="attractions" id="attractions">
+        <div class="section-container">
+            <div class="section-header center reveal-up">
+                <span class="section-tag">Discover Wonder</span>
+                <h2 class="section-title">Must-Visit Attractions</h2>
+                <p class="section-desc">Explore Thailand's most iconic and breathtaking destinations</p>
+            </div>
+            
+            <div class="attractions-grid">
+                <div class="attraction-card tall reveal-up">
+                    <div class="attraction-image">
+                        <img src="https://s-light.tiket.photos/t/01E25EBZS3W0FY9GTG6C42E1SE/rsfit800600gsm/eventThirdParty/2022/05/05/9c07d176-6a89-436b-898a-c64590a49c2f-1651714938547-74b8b6a4166c761426c84dfd69e1751a.jpg" alt="Grand Palace">
+                        <div class="attraction-overlay"></div>
+                    </div>
+                    <div class="attraction-content">
+                        <div class="attraction-tag">Historical</div>
+                        <h3>Grand Palace</h3>
+                        <p>Bangkok's most famous landmark featuring stunning Thai architecture and the revered Emerald Buddha.</p>
+                        <div class="attraction-info">
+                            <span class="location">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                    <circle cx="12" cy="10" r="3"/>
+                                </svg>
+                                Bangkok
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="attraction-card reveal-up delay-1">
+                    <div class="attraction-image">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ1JulEu4DzB8aN6ZDQvGHhVwzsO9wZ32rbdw&s" alt="Maya Bay">
+                        <div class="attraction-overlay"></div>
+                    </div>
+                    <div class="attraction-content">
+                        <div class="attraction-tag">Beach</div>
+                        <h3>Maya Bay</h3>
+                        <p>Stunning bay surrounded by limestone cliffs, made famous by the film "The Beach."</p>
+                        <div class="attraction-info">
+                            <span class="location">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                    <circle cx="12" cy="10" r="3"/>
+                                </svg>
+                                Krabi
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="attraction-card reveal-up delay-2">
+                    <div class="attraction-image">
+                        <img src="https://www.aleenta.com/wp-content/uploads/Wat-Phra-That-Doi-Suthep-in-Chiang-Mai.jpg" alt="Wat Phra That">
+                        <div class="attraction-overlay"></div>
+                    </div>
+                    <div class="attraction-content">
+                        <div class="attraction-tag">Temple</div>
+                        <h3>Wat Phra That Doi Suthep</h3>
+                        <p>Sacred temple on a mountain offering panoramic views of Chiang Mai city.</p>
+                        <div class="attraction-info">
+                            <span class="location">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                    <circle cx="12" cy="10" r="3"/>
+                                </svg>
+                                Chiang Mai
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="attraction-card wide reveal-up delay-3">
+                    <div class="attraction-image">
+                        <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/11/53/6d/b7/pattaya-floating-market.jpg?w=900&h=-1&s=1" alt="Floating Market">
+                        <div class="attraction-overlay"></div>
+                    </div>
+                    <div class="attraction-content">
+                        <div class="attraction-tag">Cultural</div>
+                        <h3>Pattaya Floating Market</h3>
+                        <p>Experience Thailand's famous floating market with boats selling fresh fruits, local food, and souvenirs along the canals.</p>
+                        <div class="attraction-info">
+                            <span class="location">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                    <circle cx="12" cy="10" r="3"/>
+                                </svg>
+                                Pattaya
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="cta-bg">
+            <div class="cta-pattern"></div>
+        </div>
+        <div class="section-container">
+            <div class="cta-content reveal-up">
+                <span class="cta-tag">Begin Your Adventure</span>
+                <h2 class="cta-title">Ready to Explore Thailand?</h2>
+                <p class="cta-desc">Start planning your dream vacation today. Let us help you create unforgettable memories in the Land of Smiles.</p>
+                <button class="btn-cta" onclick="scrollToPlanner()">
+                    <span>Start Planning Your Trip</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </button>
+                <div class="cta-stats">
+                    <div class="stat">
+                        <span class="stat-number">50K+</span>
+                        <span class="stat-label">Happy Travelers</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">500+</span>
+                        <span class="stat-label">Hotels</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">1000+</span>
+                        <span class="stat-label">Attractions</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-top">
+            <div class="footer-container">
+                <div class="footer-brand">
+                    <a href="#" class="logo">
+                        <svg class="logo-icon" viewBox="0 0 40 40" fill="none">
+                            <path d="M20 2L8 38h24L20 2z" stroke="currentColor" stroke-width="2" fill="none"/>
+                            <circle cx="20" cy="18" r="6" fill="currentColor" opacity="0.3"/>
+                            <path d="M14 28h12" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                        <span>ThaiTrip Planner</span>
+                    </a>
+                    <p class="footer-desc">Your trusted companion for planning unforgettable journeys through the beautiful Kingdom of Thailand.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link" aria-label="Facebook">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Instagram">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Twitter">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="YouTube">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <div class="footer-col">
+                        <h4>Destinations</h4>
+                        <ul>
+                            <li><a href="#">Bangkok</a></li>
+                            <li><a href="#">Chiang Mai</a></li>
+                            <li><a href="#">Phuket</a></li>
+                            <li><a href="#">Krabi</a></li>
+                            <li><a href="#">Koh Samui</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-col">
+                        <h4>Travel Tips</h4>
+                        <ul>
+                            <li><a href="#">Visa Information</a></li>
+                            <li><a href="#">Best Time to Visit</a></li>
+                            <li><a href="#">Packing Guide</a></li>
+                            <li><a href="#">Local Customs</a></li>
+                            <li><a href="#">Safety Tips</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-col">
+                        <h4>Company</h4>
+                        <ul>
+                            <li><a href="#">About Us</a></li>
+                            <li><a href="#">Contact</a></li>
+                            <li><a href="#">Careers</a></li>
+                            <li><a href="#">Press</a></li>
+                            <li><a href="#">Partners</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-col">
+                        <h4>Support</h4>
+                        <ul>
+                            <li><a href="#">Help Center</a></li>
+                            <li><a href="#">FAQs</a></li>
+                            <li><a href="#">Cancellation Policy</a></li>
+                            <li><a href="#">Terms of Service</a></li>
+                            <li><a href="#">Privacy Policy</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <div class="footer-container">
+                <p>2024 ThaiTrip Planner. All rights reserved. Made with love for Thailand.</p>
+                <div class="footer-badges">
+                    <span class="badge">Verified Travel Platform</span>
+                    <span class="badge">Secure Payments</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div class="floating-cart" id="floatingCart">
+        <div class="cart-clickable-area" onclick="openCartModal()" style="display: flex; align-items: center; gap: 16px; cursor: pointer; width: 100%;">
+            <div class="cart-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                </svg>
+            </div>
+            <div class="cart-details">
+                <span class="cart-label">View Your Cart</span>
+                <span class="cart-total" id="cartTotal">$0</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="cartDetailModal" class="modal-overlay">
+        <div class="modal-box" style="max-width: 500px;">
+            <button class="modal-close" onclick="closeCartModal()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+            <h3 style="margin-bottom: 24px;">Your Booking Cart</h3>
+            
+            <div id="cartItemsContainer" class="cart-items-container">
+                </div>
+            
+            <div class="cart-modal-total-row">
+                <span>Total Amount:</span>
+                <span id="cartModalTotal">$0</span>
+            </div>
+            
+            <div style="display: flex; gap: 12px;">
+                <button class="btn-back-step" onclick="clearCart()" style="flex: 1; padding: 12px; font-size: 0.9rem;">Empty Cart</button>
+                <button class="btn-modal-confirm" onclick="processPayment()" style="flex: 2;">Confirm Payment</button>
+            </div>
+        </div>
+    </div>
+
+    <button id="backToTop" class="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 15l-6-6-6 6"/></svg>
+    </button>
+
+    <div id="authModal" class="modal-overlay">
+        <div class="modal-box auth-box">
+        <button class="modal-close" onclick="closeAuthModal()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+        <h3 id="authTitle">Sign In</h3>
+        <p>Please sign in to save your bookings.</p>
+        <div class="auth-form">
+            <input type="email" placeholder="Email Address" id="authEmail" class="auth-input">
+            <input type="password" placeholder="Password" class="auth-input">
+            <button class="btn-auth-submit" onclick="simulateLogin()">Continue</button>
+        </div>
+        </div>
+    </div>
+
+    <div id="actionModal" class="modal-overlay">
+        <div class="modal-box">
+        <button class="modal-close" onclick="closeModal()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+        
+        <div id="modalForm" class="modal-state active">
+            <h3 id="modalFormTitle">Booking Details</h3>
+            <p id="modalFormItem" class="booking-item-name">Item Name</p>
+            <div id="dynamicFormInputs" class="dynamic-inputs">
+                </div>
+            <button class="btn-modal-confirm" onclick="processBooking()">
+                Confirm & Pay <span id="modalFormPrice"></span>
+            </button>
+        </div>
+
+        <div id="modalLoading" class="modal-state">
+            <div class="loading-spinner"></div>
+            <h3 id="modalLoadingTitle">Processing...</h3>
+            <p>Verifying your details.</p>
+        </div>
+        
+        <div id="modalSuccess" class="modal-state">
+            <div class="success-circle">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"></path></svg>
+            </div>
+            <h3 id="modalSuccessTitle">Success!</h3>
+            <p id="modalSuccessDesc">Your booking has been saved to your account.</p>
+            <div class="receipt-box" id="receiptBox"></div>
+            <button class="btn-modal-done" onclick="closeModal()">Done</button>
+        </div>
+        </div>
+    </div>
+
+    <script>
+        // =========================================
+        // TRIP DATA (อัปเดตลิงก์ Agoda สมจริง + เพิ่ม พัทยา & อยุธยา)
+        // =========================================
+        const tripData = {
+            destinations: {
+                bangkok: {
+                    name: 'Bangkok',
+                    image: 'https://images.unsplash.com/photo-1508009603885-50cf7c579365?w=800&q=80',
+                    hotels: [
+                        { name: 'The Siam Hotel', price: 450, rating: 4.9, image: 'https://cf.bstatic.com/xdata/images/hotel/max1024x768/308597979.jpg?k=646570d44111d4cddb586205b15adf3e84ab0002bd4e8a23ddd7b4dc089bca20&o=', budgetCategory: 'luxury', propertyType: 'Luxury Villa', agodaUrl: 'https://www.agoda.com/th-th/the-siam-hotel/hotel/bangkok-th.html?countryId=106&finalPriceView=1&isShowMobileAppPrice=false&cid=1919460&numberOfBedrooms=&familyMode=false&adults=1&children=0&rooms=1&maxRooms=0&checkIn=2026-03-17&isCalendarCallout=false&childAges=&numberOfGuest=0&missingChildAges=false&travellerType=-1&showReviewSubmissionEntry=false&currencyCode=THB&isFreeOccSearch=false&tag=daa13b31-0c93-40ee-9ebb-954d574bd44e&tspTypes=-1&los=1&searchrequestid=a58a3ae5-85ad-49cf-b832-13cfc7450de4&ds=ltKlnyWS8HtO%2F6TE' },
+                        { name: 'Mandarin Oriental', price: 380, rating: 4.8, image: 'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1a/3e/f3/a5/riverside-terrace-dusk.jpg?w=900&h=500&s=1', budgetCategory: 'luxury', propertyType: '5-Star Resort', agodaUrl: 'https://www.agoda.com/th-th/mandarin-oriental-bangkok_12/hotel/bangkok-th.html?countryId=106&finalPriceView=1&isShowMobileAppPrice=false&cid=1844104&numberOfBedrooms=&familyMode=false&adults=2&children=0&rooms=1&maxRooms=0&checkIn=2026-03-8&isCalendarCallout=false&childAges=&numberOfGuest=0&missingChildAges=false&travellerType=1&showReviewSubmissionEntry=false&currencyCode=THB&isFreeOccSearch=false&flightSearchCriteria=%5Bobject+Object%5D&tspTypes=-1&los=2&searchrequestid=e47d0b3b-a2ee-4f1a-90e2-c3930fe5d77c&ds=fNlYpJAVLGbwW8vQ' },
+                        { name: 'Lub d Bangkok Siam', price: 45, rating: 4.5, image: 'https://img.wongnai.com/p/1920x0/2020/02/02/d14cded0588541c7b53d1406be530b34.jpg', budgetCategory: 'budget', propertyType: 'Hostel', agodaUrl: 'https://www.agoda.com/th-th/lub-d-bangkok-siam-hostel/hotel/bangkok-th.html?countryId=106&finalPriceView=1&isShowMobileAppPrice=false&cid=1844104&numberOfBedrooms=&familyMode=false&adults=2&children=0&rooms=1&maxRooms=0&checkIn=2026-03-8&isCalendarCallout=false&childAges=&numberOfGuest=0&missingChildAges=false&travellerType=1&showReviewSubmissionEntry=false&currencyCode=THB&isFreeOccSearch=false&flightSearchCriteria=%5Bobject+Object%5D&tspTypes=-1&los=2&searchrequestid=e47d0b3b-a2ee-4f1a-90e2-c3930fe5d77c&ds=fNlYpJAVLGbwW8vQ' },
+                        { name: 'Hotel Muse', price: 180, rating: 4.6, image: 'https://www.bitec.co.th/wp-content/uploads/2023/01/Muse-Hotel-photo05.jpg', budgetCategory: 'standard', propertyType: 'Boutique Hotel', agodaUrl: 'https://www.agoda.com/th-th/hotel-muse-bangkok-langsuan-a-mgallery-collection_6/hotel/bangkok-th.html?countryId=106&finalPriceView=1&isShowMobileAppPrice=false&cid=1844104&numberOfBedrooms=&familyMode=false&adults=2&children=0&rooms=1&maxRooms=0&checkIn=2026-03-8&isCalendarCallout=false&&childAges=&numberOfGuest=0&&missingChildAges=false&&travellerType=1&&showReviewSubmissionEntry=false&&currencyCode=THB&&isFreeOccSearch=false&&flightSearchCriteria=%5Bobject+Object%5D&&tspTypes=-1&&los=2&&searchrequestid=e47d0b3b-a2ee-4f1a-90e2-c3930fe5d77c&&ds=fNlYpJAVLGbwW8vQ' },
+                        { name: 'W Bangkok', price: 220, rating: 4.7, image: 'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2b/38/87/ad/caption.jpg?w=500&h=-1&s=1', budgetCategory: 'standard', propertyType: 'City Hotel', agodaUrl: 'https://www.agoda.com/th-th/w-bangkok-hotel/hotel/bangkok-th.html?countryId=106&&finalPriceView=1&&isShowMobileAppPrice=false&&cid=1844104&&numberOfBedrooms=&familyMode=false&&adults=2&&children=0&&rooms=1&&maxRooms=0&&checkIn=2026-03-8&&isCalendarCallout=false&&childAges=&numberOfGuest=0&&missingChildAges=false&&travellerType=1&&showReviewSubmissionEntry=false&&currencyCode=THB&&isFreeOccSearch=false&&flightSearchCriteria=%5Bobject+Object%5D&&tspTypes=-1&&los=2&&searchrequestid=e47d0b3b-a2ee-4f1a-90e2-c3930fe5d77c&&ds=fNlYpJAVLGbwW8vQ' },
+                        { name: 'Riva Surya', price: 150, rating: 4.5, image: 'https://www.rivasuryabangkok.com/media/uploads/galeriahabitaciones/riva-room-riva-surya-b.jpg?q=pr:sharp/rs:fill/w:740/h:525/g:ce/f:jpg', budgetCategory: 'standard', propertyType: 'Riverfront Resort', agodaUrl: 'https://www.agoda.com/th-th/riva-surya-bangkok-hotel/hotel/bangkok-th.html?countryId=₁₀₆&&finalPriceView=₁&&isShowMobileAppPrice=false&&cid=_₁₈₄₄₁₀₄&&numberOfBedrooms=&familyMode=false&&adults=_₂&&children=_₀&&rooms=_₁&&maxRooms=_₀&&checkIn=_₂₀₂₆-_₀₃-_₈&&isCalendarCallout=false&&childAges=&numberOfGuest=_₀&&missingChildAges=false&&travellerType=_₁&&showReviewSubmissionEntry=false&&currencyCode=_THB&&isFreeOccSearch=false&&flightSearchCriteria=%5Bobject+Object%5D&&tspTypes=-₁ &&los=_₂ &&searchrequestid=e₄₇d₀b₃b-a₂ee-₄f₁a-9₀e₂-c₃₉₃₀fe₵d77c &&ds=fNlYpJAVLGbwW8vQ' }
+                    ],
+                    restaurants: [
+                        { name: 'Gaggan Anand', cuisine: 'Progressive Indian', rating: 4.9, priceRange: '$$$$', image: 'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/32/5a/3a/fd/taan-bangkok.jpg?w=400&h=-1&s=1', type: 'food' },
+                        { name: 'Raan Jay Fai', cuisine: 'Michelin Street Food', rating: 4.8, priceRange: '$$', image: 'https://thestandard.co/wp-content/uploads/2018/08/JAI-FAI-1024x593.jpg', type: 'food' },
+                        { name: 'Thip Samai', cuisine: 'Legendary Pad Thai', rating: 4.7, priceRange: '$', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR0HdnSfXZ3cammNLIf1xwd-Ad11zexQyFGXg&s', type: 'food' },
+                        { name: 'Sra Bua by Kiin Kiin', cuisine: 'Modern Thai', rating: 4.8, priceRange: '$$$', image: 'https://www.bkkmenu.com/files/2024/05/SraBuabyKiinKiin-19.jpg', type: 'food' },
+                        { name: 'Sorn', cuisine: 'Southern Thai', rating: 4.9, priceRange: '$$$$', image: 'https://media.readthecloud.co/wp-content/uploads/2018/10/30090806/living-full-sorn-13.webp', type: 'food' },
+                        { name: 'Le Du', cuisine: 'Modern Thai', rating: 4.8, priceRange: '$$$', image: 'https://media.timeout.com/images/105863645/image.jpg', type: 'food' }
+                    ],
+                    attractions: [
+                        { name: 'Grand Palace', type: 'Culture', duration: '3-4 hours', image: 'https://s-light.tiket.photos/t/01E25EBZS3W0FY9GTG6C42E1SE/rsfit800600gsm/eventThirdParty/2022/05/05/9c07d176-6a89-436b-898a-c64590a49c2f-1651714938547-74b8b6a4166c761426c84dfd69e1751a.jpg', tag: 'culture' },
+                        { name: 'Wat Arun', type: 'Temple', duration: '2 hours', image: 'https://www.cdn.travejar.com/storage/india_attraction_tour/1748254838.webp', tag: 'culture' },
+                        { name: 'Chatuchak Weekend Market', type: 'Shopping', duration: '4-5 hours', image: 'https://www.siamatsiam.com/wp-content/uploads/2024/10/chatuchak-market-2.jpg', tag: 'culture' },
+                        { name: 'Chao Phraya River Cruise', type: 'Experience', duration: '2 hours', image: 'https://www.pelago.com/img/products/TH-Thailand/chaophraya-princess-dinner-cruise-in-bangkok-with-return-transfer-sha-plus/01f9f3d7-bc51-4def-913a-ed6fe6c45108_chaophraya-princess-dinner-cruise-in-bangkok-with-return-transfer-sha-plus.jpg', tag: 'relaxation' },
+                        { name: 'Lumpini Park', type: 'Nature', duration: '2 hours', image: 'https://images.squarespace-cdn.com/content/v1/63a21625334f121dff7a59c1/2bf32293-b38d-4d0e-a177-8bcf432f1aa2/shutterstock_1208209363.jpg', tag: 'nature' },
+                        { name: 'Yaowarat (Chinatown)', type: 'Culture & Food', duration: '3 hours', image: 'https://www.mercurebangkoksurawong.com/wp-content/uploads/sites/56/2024/05/Yaowarat.jpg', tag: 'culture' }
+                    ]
+                },
+                chiangmai: {
+                    name: 'Chiang Mai',
+                    image: 'https://plus.unsplash.com/premium_photo-1661929242720-140374d97c94?w=1000&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8Y2hpYW5nJTIwbWFpfGVufDB8fDB8fHww',
+                    hotels: [
+                        { name: '137 Pillars House', price: 320, rating: 4.8, image: 'https://res.cloudinary.com/pillarshotels/image/upload/w_320/f_auto,q_auto/web/cms/resources/slides/thepalor15098-1-w1440h810@2x.jpg', budgetCategory: 'luxury', propertyType: 'Boutique Resort', agodaUrl: 'https://www.agoda.com/th-th/137-pillars-house/hotel/chiang-mai-th.html' },
+                        { name: 'Anantara Chiang Mai', price: 280, rating: 4.7, image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQhbATvO2QKlqeJ-iW1F8I97RtMHN3Ig8z0Dw&s', budgetCategory: 'luxury', propertyType: 'Luxury Resort', agodaUrl: 'https://www.agoda.com/th-th/anantara-chiang-mai-resort/hotel/chiang-mai-th.html' },
+                        { name: 'Hostel by Bed', price: 25, rating: 4.4, image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSqvUOIq69uakZlq8iS00pDo4oIVmoHc5s6Hw&s', budgetCategory: 'budget', propertyType: 'Premium Hostel', agodaUrl: 'https://www.agoda.com/th-th/hostel-by-bed/hotel/chiang-mai-th.html' },
+                        { name: 'Tamarind Village', price: 120, rating: 4.6, image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQP-7epxp025Cf49W8k0NKNFhPOjYWqVaqKmQ&s', budgetCategory: 'standard', propertyType: 'Heritage Hotel', agodaUrl: 'https://www.agoda.com/th-th/tamarind-village-hotel/hotel/chiang-mai-th.html' },
+                        { name: 'Ping Nakara', price: 180, rating: 4.7, image: 'https://www.i-escape.com/image/hotel/ping-nakara-hotel-and-spa/overview/152137.jpg', budgetCategory: 'standard', propertyType: 'Boutique Hotel', agodaUrl: 'https://www.agoda.com/th-th/ping-nakara-boutique-hotel-and-spa/hotel/chiang-mai-th.html' },
+                        { name: 'Rachamankha Hotel', price: 190, rating: 4.8, image: 'https://q-xx.bstatic.com/xdata/images/hotel/max500/47683576.jpg?k=285230e1b105dfb458c0425e1ce6de33def394e839ae5b8c1d1d01c3689e2341&o=', budgetCategory: 'standard', propertyType: 'Relais & Chateaux', agodaUrl: 'https://www.agoda.com/th-th/rachamankha-a-member-of-relais-chateaux/hotel/chiang-mai-th.html' }
+                    ],
+                    restaurants: [
+                        { name: 'The House by Ginger', cuisine: 'Thai Contemporary', rating: 4.7, priceRange: '$$$', image: 'https://img.wongnai.com/p/1920x0/2020/07/19/d22f3da2991a4b268c1bc62d64fa79ab.jpg', type: 'food' },
+                        { name: 'Huen Muan Jai', cuisine: 'Northern Thai', rating: 4.6, priceRange: '$$', image: 'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1c/3b/19/23/img-20201004-135325-largejpg.jpg?w=500&h=-1&s=1', type: 'food' },
+                        { name: 'Khao Soi Khun Yai', cuisine: 'Local Khao Soi', rating: 4.8, priceRange: '$', image: 'https://www.eatingthaifood.com/wp-content/uploads/2014/03/khao-soi-khun-yai-%E0%B8%82%E0%B9%89%E0%B8%B2%E0%B8%A7%E0%B8%8B%E0%B8%AD%E0%B8%A2%E0%B8%84%E0%B8%B8%E0%B8%93%E0%B8%A2%E0%B8%B2%E0%B8%A2.jpg', type: 'food' },
+                        { name: 'The Service 1921', cuisine: 'Asian Contemporary', rating: 4.5, priceRange: '$$$', image: 'https://www.visitbali.org/wp-content/uploads/2025/04/Anantara_Chiang_Mai_Resort_Restaurant_The_Service_Main_dishes.jpg', type: 'food' },
+                        { name: 'SP Chicken', cuisine: 'Michelin Street Food', rating: 4.6, priceRange: '$', image: 'https://www.eatingthaifood.com/wp-content/uploads/2014/03/sp-chicken-chiang-mai.jpg', type: 'food' },
+                        { name: 'Ginger Farm Kitchen', cuisine: 'Organic Thai', rating: 4.7, priceRange: '$$', image: 'https://media.timeout.com/images/105499589/750/422/image.jpg', type: 'food' }
+                    ],
+                    attractions: [
+                        { name: 'Wat Phra That Doi Suthep', type: 'Temple', duration: '3 hours', image: 'https://www.aleenta.com/wp-content/uploads/Wat-Phra-That-Doi-Suthep-in-Chiang-Mai.jpg', tag: 'culture' },
+                        { name: 'Elephant Nature Park', type: 'Ethical Sanctuary', duration: 'Full day', image: 'https://www.elephantnaturepark.org/wp-content/uploads/2025/10/ENP_SkyWalk_Visit_2L.jpg', tag: 'nature' },
+                        { name: 'Chiang Mai Night Bazaar', type: 'Shopping', duration: '3-4 hours', image: 'https://www.cktravels.com/wp-content/uploads/2022/11/sunday-walking-night-market-4.jpg', tag: 'culture' },
+                        { name: 'Doi Inthanon National Park', type: 'Nature', duration: 'Full day', image: 'https://www.thainationalparks.com/img/package/2020/08/31/397017/two-chedis-w-900.jpg', tag: 'nature' },
+                        { name: 'Bua Tong Sticky Waterfalls', type: 'Nature', duration: '4 hours', image: 'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/11/e2/f5/56/beautiful-relatively.jpg?w=1200&h=1200&s=1', tag: 'nature' },
+                        { name: 'Wat Chedi Luang', type: 'Historical Temple', duration: '2 hours', image: 'https://www.asiakingtravel.com/cuploads/files/wat-chedi-luang-3.jpg', tag: 'culture' }
+                    ]
+                },
+                phuket: {
+                    name: 'Phuket',
+                    image: 'https://images.unsplash.com/photo-1589394815804-964ed0be2eb5?w=800&q=80',
+                    hotels: [
+                        { name: 'Sri Panwa', price: 280, rating: 4.7, image: 'https://www.sripanwa.com/images/hero-banner/luxury-pool-villa-phuket-hotel-private-residences-villa-sri-panwa.jpg', budgetCategory: 'luxury', propertyType: 'Luxury Pool Villa', agodaUrl: 'https://www.agoda.com/th-th/sri-panwa-phuket-luxury-pool-villa-hotel/hotel/phuket-th.html' },
+                        { name: 'Amanpuri', price: 650, rating: 4.9, image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSgdpYJlgAxkfC3tr_GQbtt7CvVbmWJfpBYfA&s', budgetCategory: 'luxury', propertyType: 'Ultra Luxury Resort', agodaUrl: 'https://www.agoda.com/th-th/amanpuri/hotel/phuket-th.html' },
+                        { name: 'Lub d Phuket Patong', price: 35, rating: 4.3, image: 'https://pix10.agoda.net/hotelImages/1191778/145821742/ac3227e0390a6f53aa604d2bbc1c0e0f.jpg?ce=2&s=414x232', budgetCategory: 'budget', propertyType: 'Party Hostel', agodaUrl: 'https://www.agoda.com/th-th/lub-d-phuket-patong/hotel/phuket-th.html' },
+                        { name: 'Katathani Phuket', price: 150, rating: 4.5, image: 'https://q-xx.bstatic.com/xdata/images/hotel/max500/607561751.jpg?k=5f9e076e7004d6c4fbd41ec8b6b6b33fbcabfa61fbf16b48634d3faaa36575ae&o=', budgetCategory: 'standard', propertyType: 'Beachfront Resort', agodaUrl: 'https://www.agoda.com/th-th/katathani-phuket-beach-resort/hotel/phuket-th.html' },
+                        { name: 'Keemala', price: 320, rating: 4.8, image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQn_SMyaXLyWWnzC7nISIx5A_jZUNopyRAQVg&s', budgetCategory: 'luxury', propertyType: 'Tree Pool House', agodaUrl: 'https://www.agoda.com/th-th/keemala/hotel/phuket-th.html' },
+                        { name: 'The Naka Island', price: 400, rating: 4.7, image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSYSZWunkvTWYqzUE24PYmdJynnvpD_77My4g&s', budgetCategory: 'luxury', propertyType: 'Private Island Resort', agodaUrl: 'https://www.agoda.com/th-th/the-naka-island-a-luxury-collection-resort-and-spa-phuket/hotel/phuket-th.html' }
+                    ],
+                    restaurants: [
+                        { name: 'Blue Elephant', cuisine: 'Royal Thai', rating: 4.6, priceRange: '$$$', image: 'https://www.top25restaurants.com/media/img/2023/06/worlds-best-restaurant-blue_elephant-phuket_thailand.jpg', type: 'food' },
+                        { name: 'Kan Eang @ Pier', cuisine: 'Seafood', rating: 4.7, priceRange: '$$$', image: 'https://res.klook.com/image/upload/w_750,h_469,c_fill,q_85/w_80,x_15,y_15,g_south_west,l_Klook_water_br_trans_yhcmh3/activities/irtcxkr4bu2gcpvpfl2o.jpg', type: 'food' },
+                        { name: 'Mor Mu Dong', cuisine: 'Local Thai', rating: 4.5, priceRange: '$$', image: 'https://www.joeysantini.com/app/uploads/2023/05/Eating.jpg', type: 'food' },
+                        { name: 'Tunk-Ka Cafe', cuisine: 'Viewpoint Dining', rating: 4.4, priceRange: '$$', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT3Vp1zoGrbjzgnkKeYQcwOr29a0_9fsHKG_g&s', type: 'food' },
+                        { name: 'Raya Restaurant', cuisine: 'Phuket Traditional', rating: 4.6, priceRange: '$$', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQfRthU3VTq0SzYs3artsFhCJZ_OC7mF5A31A&s', type: 'food' },
+                        { name: 'La Gaetana', cuisine: 'Italian', rating: 4.7, priceRange: '$$$', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS8Y3e2GWRpER7NhySEWKoOu3P_fdm6j1oMOA&s', type: 'food' }
+                    ],
+                    attractions: [
+                        { name: 'Phi Phi Islands', type: 'Island Hopping', duration: 'Full day', image: 'https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=600&q=80', tag: 'nature' },
+                        { name: 'Phuket Big Buddha', type: 'Culture', duration: '2 hours', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSfgAxG5XxDrlql-HsDtgBqhyxdzWqwryhcPQ&s', tag: 'culture' },
+                        { name: 'Phang Nga Bay', type: 'Nature', duration: 'Full day', image: 'https://simbaseatrips.com/wp-content/uploads/2025/02/Planning-Your-Visit-to-Phang-Nga-Bay-Essential-Tips-for-Travellers.jpg', tag: 'nature' },
+                        { name: 'Old Phuket Town', type: 'Culture & Heritage', duration: '3 hours', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcStTa6OIjs83a5tBrS5aUjiC0GAcK9nWUITPw&s', tag: 'culture' },
+                        { name: 'Wat Chalong', type: 'Temple', duration: '2 hours', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRNxdBH1NgSvR9FBnJiuAwhBrU3F4rJ9PS8Uw&s', tag: 'culture' },
+                        { name: 'Freedom Beach', type: 'Beach', duration: 'Half day', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR7DJSq8ljXc7vUWmxLk2I6zztYrU_Mzke3qg&s', tag: 'relaxation' }
+                    ]
+                },
+                krabi: {
+                    name: 'Krabi',
+                    image: 'https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=800&q=80',
+                    hotels: [
+                        { name: 'Rayavadee Resort', price: 520, rating: 4.9, image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR35XQ7R-6jMtNYvBo9RFODPppR2PDlFmXomw&s', budgetCategory: 'luxury', propertyType: 'Luxury Resort', agodaUrl: 'https://www.agoda.com/th-th/rayavadee-hotel/hotel/krabi-th.html' },
+                        { name: 'Centara Grand Beach Resort', price: 220, rating: 4.6, image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcReIeTKe7A9ZJdebjGc_jHdVFljrh6gaW76KA&s', budgetCategory: 'standard', propertyType: 'Beachfront Resort', agodaUrl: 'https://www.agoda.com/th-th/centara-grand-beach-resort-villas-krabi/hotel/krabi-th.html' },
+                        { name: 'Panan Krabi Resort', price: 50, rating: 4.4, image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBK9gUeJSaSVLzFslP1MiABhje71EQQs0PVw&s', budgetCategory: 'budget', propertyType: 'Family Resort', agodaUrl: 'https://www.agoda.com/th-th/panan-krabi-resort/hotel/krabi-th.html' },
+                        { name: 'The Tubkaak Boutique', price: 140, rating: 4.7, image: 'https://pix10.agoda.net/hotelImages/1712/-1/3f2cf488ccf448e476554f924b81fcc5.jpg?ce=0&s=414x232', budgetCategory: 'standard', propertyType: 'Boutique Resort', agodaUrl: 'https://www.agoda.com/th-th/the-tubkaak-krabi-boutique-resort/hotel/krabi-th.html' },
+                        { name: 'Phulay Bay', price: 450, rating: 4.8, image: 'https://q-xx.bstatic.com/xdata/images/hotel/max500/630055578.jpg?k=1dd9e4d5957fb8f1663f4985be08a3c824ab0e54965d4f67d521ed49f21e956c&o=', budgetCategory: 'luxury', propertyType: 'Ritz-Carlton Reserve', agodaUrl: 'https://www.agoda.com/th-th/phulay-bay-a-ritz-carlton-reserve/hotel/krabi-th.html' },
+                        { name: 'Aonang Villa Resort', price: 80, rating: 4.3, image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQnlFZTgVT3KjYLHBpwREeyU_lFcjSrbtOtbw&s', budgetCategory: 'budget', propertyType: 'Seaside Hotel', agodaUrl: 'https://www.agoda.com/th-th/aonang-villa-resort/hotel/krabi-th.html' }
+                    ],
+                    restaurants: [
+                        { name: 'Lae Lay Grill', cuisine: 'Seafood & Views', rating: 4.5, priceRange: '$$$', image: 'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0e/2f/c9/e3/seafood-set-for-6-people.jpg?w=900&h=500&s=1', type: 'food' },
+                        { name: 'Krua Thara', cuisine: 'Fresh Seafood', rating: 4.6, priceRange: '$$', image: 'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/05/27/49/04/krua-thara.jpg?w=800&h=500&s=1', type: 'food' },
+                        { name: 'Jungle Kitchen', cuisine: 'Authentic Local Thai', rating: 4.7, priceRange: '$$', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTd8mag1FkPG4ZRQU5V1b9harVzVdVzncGnxw&s', type: 'food' },
+                        { name: 'Ruan Mai', cuisine: 'Traditional Thai', rating: 4.5, priceRange: '$$', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQz9GaIhiBGbeuwYif4Y_GY8SvAxQuP9Cqfsg&s', type: 'food' },
+                        { name: 'The Hilltop', cuisine: 'Sunset Dining', rating: 4.4, priceRange: '$$$', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS58epZbWdOxkxwWYS0Z5dbbm-Os8G0cbl3VQ&s', type: 'food' }
+                    ],
+                    attractions: [
+                        { name: 'Railay Beach', type: 'Beach & Climbing', duration: 'Full day', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSK3STh3-pZvj9-apTnm6lV8vgZgslk7l63eg&s', tag: 'nature' },
+                        { name: 'Maya Bay', type: 'Beach', duration: 'Half day', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ1JulEu4DzB8aN6ZDQvGHhVwzsO9wZ32rbdw&s', tag: 'nature' },
+                        { name: 'Emerald Pool', type: 'Nature Hot Springs', duration: '3 hours', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRAwHKDRFv9rGxkQMss1RcfIEW3_TpR64G27Q&s', tag: 'nature' },
+                        { name: 'Tiger Cave Temple', type: 'Temple', duration: '3-4 hours', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcShnFs3TQtj2-UbkJ4TqQoJcg_vptYiG26Atw&s', tag: 'culture' },
+                        { name: 'Hong Islands', type: 'Island Hopping', duration: 'Full day', image: 'https://www.wildplanetblog.com/img/thailand-krabi-hong-main.jpg', tag: 'nature' }
+                    ]
+                },
+                kohsamui: {
+                    name: 'Koh Samui',
+                    image: 'https://images.unsplash.com/photo-1537956965359-7573183d1f57?w=800&q=80',
+                    hotels: [
+                        { name: 'Four Seasons Resort', price: 580, rating: 4.9, image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcScdOMeiotF1MXBNXjzJwSjYzdPLNTm8ZzlIg&s', budgetCategory: 'luxury', propertyType: 'Luxury Resort', agodaUrl: 'https://www.agoda.com/th-th/four-seasons-resort-koh-samui/hotel/koh-samui-th.html' },
+                        { name: 'W Koh Samui', price: 420, rating: 4.7, image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSqm6uu8V8AvsGg9qj9Ry1zpEZ542CgoGlucw&s', budgetCategory: 'luxury', propertyType: 'Vibrant Resort', agodaUrl: 'https://www.agoda.com/th-th/w-koh-samui/hotel/koh-samui-th.html' },
+                        { name: 'Lub d Koh Samui', price: 30, rating: 4.4, image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTnZKWUwULyz7bg9Xv7PMDkzmguXupaOh52jw&s', budgetCategory: 'budget', propertyType: 'Beach Club Hostel', agodaUrl: 'https://www.agoda.com/th-th/lub-d-koh-samui-chaweng-beach/hotel/koh-samui-th.html' },
+                        { name: 'Chaweng Regent', price: 140, rating: 4.5, image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRZX2LwxZL12dcuzwjBeR3CKnwt8RwFzNeYYw&s', budgetCategory: 'standard', propertyType: 'Beach Resort', agodaUrl: 'https://www.agoda.com/th-th/chaweng-regent-beach-resort/hotel/koh-samui-th.html' },
+                        { name: 'The Library Hotel', price: 250, rating: 4.6, image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQCLJTsQLcNONkKRnFoW2H1LLKw4ezqQM5PeQ&s', budgetCategory: 'standard', propertyType: 'Concept Hotel', agodaUrl: 'https://www.agoda.com/th-th/the-library-hotel/hotel/koh-samui-th.html' },
+                        { name: 'Banyan Tree Samui', price: 500, rating: 4.8, image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTiH5_sZhCIUG_f3sw2OtuFnlUrbTPwYUZZTA&s', budgetCategory: 'luxury', propertyType: 'Luxury Pool Villa', agodaUrl: 'https://www.agoda.com/th-th/banyan-tree-samui/hotel/koh-samui-th.html' }
+                    ],
+                    restaurants: [
+                        { name: 'Dining on the Rocks', cuisine: 'Innovative International', rating: 4.8, priceRange: '$$$$', image: 'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0b/88/9d/ce/dining-on-the-rocks-sunset.jpg?w=500&h=-1&s=1', type: 'food' },
+                        { name: 'Bangpo Seafood (Ta Khoei)', cuisine: 'Authentic Samui Seafood', rating: 4.6, priceRange: '$$', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTr_N4ohE5tPhzBCpyv5P_56ML7zjcogkR07g&s', type: 'food' },
+                        { name: 'The Jungle Club', cuisine: 'Thai Fusion & Views', rating: 4.5, priceRange: '$$', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSc_YpRr5W0bOFepjXvgP2OVmg1WULgwivW9g&s', type: 'food' },
+                        { name: 'Happy Elephant', cuisine: 'Local Thai', rating: 4.4, priceRange: '$$', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTbRPWt_XTruL8QfXMUj08DwVARu4DU2jXqRg&s', type: 'food' },
+                        { name: 'Tree Tops Signature', cuisine: 'Fine Dining', rating: 4.9, priceRange: '$$$$', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSds4SKtrfR5twFw-H0uUBNZL_Nzb6jdczKbA&s', type: 'food' }
+                    ],
+                    attractions: [
+                        { name: 'Ang Thong Marine Park', type: 'Nature', duration: 'Full day', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRHMRd6NsHuZmJ1BPdtoxLL8mJhNAAQJPiWBQ&s', tag: 'nature' },
+                        { name: 'Wat Phra Yai (Big Buddha)', type: 'Temple', duration: '2 hours', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSjjjtCE6c1ZpOHnG6h2R6mepp-wA_1Ekfw7w&s', tag: 'culture' },
+                        { name: 'Fisherman\'s Village', type: 'Culture & Shopping', duration: '3 hours', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXn4behlQsduaXLC3guy4M5aZ6aTTKL9F17Q&s', tag: 'culture' },
+                        { name: 'Lamai Beach', type: 'Beach', duration: 'Half day', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRQnmoIjabGiqEwXtp574DCpfgLp04aO_G6dQ&s', tag: 'relaxation' },
+                        { name: 'Hin Ta Hin Yai', type: 'Nature & Sightseeing', duration: '1 hour', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQP3iPKXe_J8ZyMmE5pPUCZxAiuoyddPmyecQ&s', tag: 'nature' }
+                    ]
+                },
+                // --- เพิ่มจังหวัด พัทยา (Pattaya) ---
+                pattaya: {
+                    name: 'Pattaya',
+                    image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQyc7PA9W3oLFyIdWo0xeDtsk3Fq6WMeOe_zQ&s',
+                    hotels: [
+                        { name: 'Hilton Pattaya', price: 250, rating: 4.8, image: 'https://q-xx.bstatic.com/xdata/images/hotel/max500/566849969.jpg?k=cfedc8b57ede13fb3cd1354321be063b1d49a132848c63aeab1d772e0c2d5a95&o=', budgetCategory: 'luxury', propertyType: 'Luxury Hotel', agodaUrl: 'https://www.agoda.com/th-th/hilton-hotel-pattaya/hotel/pattaya-th.html' },
+                        { name: 'Cape Dara Resort', price: 180, rating: 4.7, image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRDJu-AQTAa07nJrgNRFkBBVnpBjL2xjELdsw&s', budgetCategory: 'luxury', propertyType: 'Beachfront Resort', agodaUrl: 'https://www.agoda.com/th-th/cape-dara-resort/hotel/pattaya-th.html' },
+                        { name: 'OZO North Pattaya', price: 60, rating: 4.5, image: 'https://www.chillpainai.com/src/wewakeup/scoop/images/2f477e28a288355691ef43a872690a5bb1c13d38.jpg', budgetCategory: 'budget', propertyType: 'Modern Hotel', agodaUrl: 'https://www.agoda.com/th-th/ozo-north-pattaya/hotel/pattaya-th.html' },
+                        { name: 'Grande Centre Point', price: 130, rating: 4.6, image: 'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/14/fb/da/18/grande-centre-point-pattaya.jpg?w=500&h=-1&s=1', budgetCategory: 'standard', propertyType: 'City Hotel', agodaUrl: 'https://www.agoda.com/th-th/grande-centre-point-pattaya/hotel/pattaya-th.html' },
+                        { name: 'Hard Rock Hotel', price: 110, rating: 4.4, image: 'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/13/06/50/b4/hard-rock-hotel-pattaya.jpg?w=900&h=-1&s=1', budgetCategory: 'standard', propertyType: 'Themed Resort', agodaUrl: 'https://www.agoda.com/th-th/hard-rock-hotel-pattaya/hotel/pattaya-th.html' },
+                        { name: 'Nonze Hostel', price: 20, rating: 4.3, image: 'https://ik.imagekit.io/tvlk/generic-asset/dgXfoyh24ryQLRcGq00cIdKHRmotrWLNlvG-TxlcLxGkiDwaUSggleJNPRgIHCX6/hotel/asset/10022869-2048x1364-FIT_AND_TRIM-56dc4c3f3822968e6b21f7c0d8133ef2.jpeg?_src=imagekit&tr=c-at_max,h-720,q-40,w-1280', budgetCategory: 'budget', propertyType: 'Capsule Hostel', agodaUrl: 'https://www.agoda.com/th-th/nonze-hostel/hotel/pattaya-th.html' }
+                    ],
+                    restaurants: [
+                        { name: 'The Glass House', cuisine: 'Seafood & Thai', rating: 4.7, priceRange: '$$$', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR46WEvqn3aeE3TD2qd9ZajjxPmAhp63-jhug&s', type: 'food' },
+                        { name: 'Mum Aroi', cuisine: 'Local Seafood', rating: 4.6, priceRange: '$$', image: 'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/07/63/19/b5/mum-aroi.jpg?w=500&h=-1&s=1', type: 'food' },
+                        { name: 'Surf & Turf Beach Club', cuisine: 'International', rating: 4.5, priceRange: '$$', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRGMDJo3GImGKo3eCH2BQHJrc-U1S39G6dlfQ&s', type: 'food' },
+                        { name: 'Lung Sawai Seafood', cuisine: 'Traditional Thai', rating: 4.4, priceRange: '$$', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQmL87kU9RpFEopErD7uJFPIATNB7hSPP33gQ&s', type: 'food' },
+                        { name: 'Cafe des Amis', cuisine: 'French Fine Dining', rating: 4.8, priceRange: '$$$$', image: 'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/09/29/c0/b7/cafe-des-amis.jpg?w=900&h=500&s=1', type: 'food' }
+                    ],
+                    attractions: [
+                        { name: 'Sanctuary of Truth', type: 'Architecture', duration: '2 hours', image: 'https://www.cktravels.com/wp-content/uploads/2023/03/sanctuary-truth-1.jpg', tag: 'culture' },
+                        { name: 'Koh Larn (Coral Island)', type: 'Island', duration: 'Full day', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSHPnqR8DpT4pwTBgL6YP8wMPfI7Cy52cYCJg&s', tag: 'nature' },
+                        { name: 'Nong Nooch Tropical Garden', type: 'Nature', duration: '4 hours', image: 'https://images.squarespace-cdn.com/content/v1/62f1cb15a2cb083186ccd6d1/0141d70b-7ecb-4385-8633-5d70dd67a3c4/91759875-E6F4-45B9-9F91-2F7C76A80CDD-326-000001024F953B69.jpg', tag: 'nature' },
+                        { name: 'Pattaya Floating Market', type: 'Culture', duration: '3 hours', image: 'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/11/53/6d/b7/pattaya-floating-market.jpg?w=900&h=-1&s=1', tag: 'culture' },
+                        { name: 'Walking Street', type: 'Nightlife', duration: '3 hours', image: 'https://www.asiakingtravel.com/cuploads/images/Thailand/Angthong%20National%20Park/Pattaya%20Walking%20Street/feature-image-atmind-group-website-4.jpg', tag: 'relaxation' },
+                        { name: 'Art in Paradise', type: 'Museum', duration: '2 hours', image: 'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2f/fc/26/ec/caption.jpg?w=800&h=800&s=1', tag: 'culture' }
+                    ]
+                },
+                // --- เพิ่มจังหวัด อยุธยา (Ayutthaya) ---
+                ayutthaya: {
+                    name: 'Ayutthaya',
+                    image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSAnE4ynhQsF1t7ZdGkJKqRelVDUxCYoShnpQ&s',
+                    hotels: [
+                        { name: 'Sala Ayutthaya', price: 210, rating: 4.8, image: 'https://www.salahospitality.com/ayutthaya/wp-content/uploads/sites/2/2024/08/SAY-Superior-image-gallery-.jpg', budgetCategory: 'luxury', propertyType: 'Boutique Hotel', agodaUrl: 'https://www.agoda.com/th-th/sala-ayutthaya/hotel/ayutthaya-th.html' },
+                        { name: 'iuDia Hotel', price: 160, rating: 4.7, image: 'https://pix10.agoda.net/hotelImages/149/149291/149291_13120409310017815050.jpg?ca=2&ce=1&s=414x232', budgetCategory: 'luxury', propertyType: 'Heritage Hotel', agodaUrl: 'https://www.agoda.com/th-th/iudia-hotel/hotel/ayutthaya-th.html' },
+                        { name: 'Early Bird Hostel', price: 20, rating: 4.6, image: 'https://pix10.agoda.net/hotelImages/163/1632467/1632467_16120313120049397793.jpg?ca=13&ce=1&s=414x232', budgetCategory: 'budget', propertyType: 'Hostel', agodaUrl: 'https://www.agoda.com/th-th/early-bird-hostel-ayutthaya/hotel/ayutthaya-th.html' },
+                        { name: 'Kantary Hotel', price: 90, rating: 4.5, image: 'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/18/9a/5f/5c/kantary-hotel-ayutthaya.jpg?w=900&h=500&s=1', budgetCategory: 'standard', propertyType: 'City Hotel', agodaUrl: 'https://www.agoda.com/th-th/kantary-hotel-ayutthaya/hotel/ayutthaya-th.html' },
+                        { name: 'Classic Kameo', price: 85, rating: 4.4, image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSJZobOfs7mJ787WvDaNLDq7_7ZPTwCGNEbaA&s', budgetCategory: 'standard', propertyType: 'Serviced Apartment', agodaUrl: 'https://www.agoda.com/th-th/classic-kameo-hotel-serviced-apartments-ayutthaya/hotel/ayutthaya-th.html' },
+                        { name: 'Baan Pomphet', price: 150, rating: 4.7, image: 'https://q-xx.bstatic.com/xdata/images/hotel/max500/260225110.jpg?k=f91d9d5084a650b3ff0b858287aaeffa697df87f236ee643693b3d0d2d576013&o=', budgetCategory: 'standard', propertyType: 'Boutique Hotel', agodaUrl: 'https://www.agoda.com/th-th/baan-pomphet/hotel/ayutthaya-th.html' }
+                    ],
+                    restaurants: [
+                        { name: 'Sala Ayutthaya Eatery', price: 180, cuisine: 'Thai Fusion', rating: 4.7, priceRange: '$$$', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRk40mnitdBI0mPs-m5WVu_AgE9XJoIBuFohg&s', type: 'food' },
+                        { name: 'Ruanthai Kungpao', cuisine: 'Giant River Prawns', rating: 4.8, priceRange: '$$$', image: 'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0f/bf/54/90/grilled-river-prawn.jpg?w=900&h=500&s=1', type: 'food' },
+                        { name: 'The Summer House', cuisine: 'Cafe & Bakery', rating: 4.6, priceRange: '$$', image: 'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0c/fa/ec/11/ambience.jpg?w=900&h=500&s=1', type: 'food' },
+                        { name: 'Baan Pomphet Cafe', cuisine: 'Traditional Thai', rating: 4.7, priceRange: '$$', image: 'https://api.tourismthailand.org/upload/live/business_content_main_image_mobile/15001/P08013940_1.png', type: 'food' },
+                        { name: 'Khao Tom Pak Ma', cuisine: 'Local Street Food', rating: 4.5, priceRange: '$', image: 'https://static.goto-where.com/1887-albums-1.jpg', type: 'food' }
+                    ],
+                    attractions: [
+                        { name: 'Wat Mahathat', type: 'Historical', duration: '2 hours', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRN7ygjOEC99-TCBSc9SiDfqpYxBnhpPfl0bw&s', tag: 'culture' },
+                        { name: 'Wat Chaiwatthanaram', type: 'Temple', duration: '2 hours', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRO8UgWFm5pXIr-3Mf9iIlpQvPlVlg-Qbirmw&s', tag: 'culture' },
+                        { name: 'Ayutthaya Historical Park', type: 'Heritage', duration: 'Half day', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQO4qCr4VRlDlQ5q_mAU1s0AeYyeMRishCzmA&s', tag: 'culture' },
+                        { name: 'Ayutthaya Boat Tour', type: 'Experience', duration: '2 hours', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSDlbkPABG3FYy2qi3vyiCqDABhICLjcGkn0w&s', tag: 'relaxation' },
+                        { name: 'Chao Sam Phraya Museum', type: 'Museum', duration: '2 hours', image: 'https://media-cdn.tripadvisor.com/media/photo-s/12/43/a7/7c/chao-sam-phraya-national.jpg', tag: 'culture' },
+                        { name: 'Elephant Camp', type: 'Activity', duration: '1 hour', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcREgKFrGiGQg-DraWKD-o6viZjxrJ1nB0OGig&s', tag: 'nature' }
+                    ]
+                }
+            }
+        };
+
+        // =========================================
+        // UI & EVENT INITIALIZATION
+        // =========================================
+        let currentStep = 1;
+        let travelersCount = 2;
+        let selectedBudget = 'standard';
+        let selectedStyles = [];
+        let tripFormData = {};
+
+        document.addEventListener('DOMContentLoaded', function() {
+            initNavbar();
+            initMobileMenu();
+            initSmoothScroll();
+            initScrollReveal();
+            initWishlistButtons();
+            initParallax();
+            setDefaultDates();
+            initDateValidation();
+            initBookingButtons();
+        });
+
+        function initNavbar() {
+            const navbar = document.getElementById('navbar');
+            const backToTopBtn = document.getElementById('backToTop');
+            
+            window.addEventListener('scroll', () => {
+                if (window.pageYOffset > 50) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+                
+                if (window.pageYOffset > 500) {
+                    backToTopBtn.classList.add('visible');
+                } else {
+                    backToTopBtn.classList.remove('visible');
+                }
+            });
+        }
+
+        function initMobileMenu() {
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const navMenu = document.getElementById('navMenu');
+            if (!mobileMenuBtn || !navMenu) return;
+
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenuBtn.classList.toggle('active');
+                navMenu.classList.toggle('active');
+            });
+        }
+
+        function initSmoothScroll() {
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        document.getElementById('mobileMenuBtn').classList.remove('active');
+                        document.getElementById('navMenu').classList.remove('active');
+                    }
+                });
+            });
+        }
+
+        function initScrollReveal() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+            document.querySelectorAll('.reveal-up').forEach(el => observer.observe(el));
+        }
+
+        function initWishlistButtons() {
+            document.querySelectorAll('.wishlist-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    this.classList.toggle('active');
+                    const svg = this.querySelector('svg');
+                    svg.setAttribute('fill', this.classList.contains('active') ? 'currentColor' : 'none');
+                });
+            });
+        }
+
+        function initParallax() {
+            document.addEventListener('mousemove', (e) => {
+                const palms = document.querySelectorAll('.palm-leaf');
+                const mouseX = e.clientX / window.innerWidth;
+                const mouseY = e.clientY / window.innerHeight;
+                palms.forEach((palm, index) => {
+                    const speed = (index + 1) * 15;
+                    const x = (mouseX - 0.5) * speed;
+                    const y = (mouseY - 0.5) * speed;
+                    palm.style.transform = `translate(${x}px, ${y}px) rotate(${x * 0.5}deg)`;
+                });
+            });
+        }
+
+        // =========================================
+        // DATE & PLANNER LOGIC
+        // =========================================
+        function setDefaultDates() {
+            const today = new Date();
+            const startDate = new Date(today.getTime() + 7 * 24 * 60 * 60 * 1000);
+            const endDate = new Date(startDate.getTime() + 4 * 24 * 60 * 60 * 1000);
+            const formatDate = (date) => date.toISOString().split('T')[0];
+            
+            const plannerStart = document.getElementById('plannerStartDate');
+            const plannerEnd = document.getElementById('plannerEndDate');
+            
+            if (plannerStart) plannerStart.value = formatDate(startDate);
+            if (plannerEnd) plannerEnd.value = formatDate(endDate);
+        }
+
+        function initDateValidation() {
+            const today = new Date().toISOString().split('T')[0];
+            const checkInElem = document.getElementById('plannerStartDate');
+            const checkOutElem = document.getElementById('plannerEndDate');
+
+            if (checkInElem && checkOutElem) {
+                checkInElem.setAttribute('min', today);
+                checkInElem.addEventListener('change', function() {
+                    if (this.value) {
+                        const checkInDate = new Date(this.value);
+                        checkInDate.setDate(checkInDate.getDate() + 1);
+                        const minCheckOutDate = checkInDate.toISOString().split('T')[0];
+                        checkOutElem.setAttribute('min', minCheckOutDate);
+                        if (!checkOutElem.value || checkOutElem.value <= this.value) {
+                            checkOutElem.value = minCheckOutDate;
+                        }
+                    }
+                });
+            }
+        }
+
+        function scrollToPlanner() {
+            document.getElementById('trip-planner').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function selectDestination(dest) {
+            document.getElementById('plannerDestination').value = dest;
+            scrollToPlanner();
+        }
+
+        function updateTravelers(change) {
+            travelersCount = Math.max(1, Math.min(10, travelersCount + change));
+            document.getElementById('travelersCount').textContent = travelersCount;
+        }
+
+        function selectBudget(budget) {
+            selectedBudget = budget;
+            document.querySelectorAll('.budget-option').forEach(opt => {
+                opt.classList.toggle('active', opt.dataset.value === budget);
+            });
+        }
+
+        function toggleStyle(element) {
+            element.classList.toggle('active');
+            const value = element.dataset.value;
+            if (selectedStyles.includes(value)) {
+                selectedStyles = selectedStyles.filter(s => s !== value);
+            } else {
+                selectedStyles.push(value);
+            }
+        }
+
+        function nextStep(step) {
+            const destination = document.getElementById('plannerDestination').value;
+            const startDate = document.getElementById('plannerStartDate').value;
+            const endDate = document.getElementById('plannerEndDate').value;
+            
+            if (!destination) {
+                Swal.fire({ icon: 'warning', title: 'Oops...', text: 'Please select a destination', confirmButtonColor: '#8B9A6D' }); 
+                return; 
+            }
+            if (!startDate || !endDate) {
+                Swal.fire({ icon: 'warning', title: 'Oops...', text: 'Please select your travel dates', confirmButtonColor: '#8B9A6D' }); 
+                return; 
+            }
+            if (new Date(endDate) < new Date(startDate)) {
+                Swal.fire({ icon: 'error', title: 'Invalid Dates', text: 'End date cannot be before start date.', confirmButtonColor: '#8B9A6D' }); 
+                return;
+            }
+            
+            tripFormData = { destination, startDate, endDate, travelers: travelersCount };
+            showStep(step);
+        }
+
+        function prevStep(step) { showStep(step); }
+
+        function showStep(step) {
+            currentStep = step;
+            document.querySelectorAll('.planner-step').forEach(s => s.classList.remove('active'));
+            document.getElementById(`step${step}`).classList.add('active');
+            document.querySelectorAll('.progress-step').forEach(s => {
+                s.classList.toggle('active', parseInt(s.dataset.step) <= step);
+            });
+        }
+
+        function generateItinerary() {
+            if (selectedStyles.length === 0) {
+                Swal.fire({ icon: 'warning', title: 'Styles Required', text: 'Please select at least one travel style', confirmButtonColor: '#8B9A6D' }); 
+                return;
+            }
+            tripFormData.budget = selectedBudget;
+            tripFormData.styles = selectedStyles;
+            
+            showStep(3);
+            setTimeout(() => { displayResults(); }, 2000);
+        }
+
+        function calculateDays(start, end) {
+            const startDate = new Date(start);
+            const endDate = new Date(end);
+            const diffTime = Math.abs(endDate - startDate);
+            return Math.ceil(diffTime / (1000 * 60 * 60 * 24)) + 1;
+        }
+
+        function formatDayDate(startDate, dayOffset) {
+            const date = new Date(startDate);
+            date.setDate(date.getDate() + dayOffset);
+            return date.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+        }
+
+        function displayResults() {
+            const destination = tripData.destinations[tripFormData.destination];
+            const days = calculateDays(tripFormData.startDate, tripFormData.endDate);
+            
+            document.getElementById('tripSummary').textContent = 
+                `${days} days in ${destination.name} for ${tripFormData.travelers} traveler${tripFormData.travelers > 1 ? 's' : ''}`;
+            document.getElementById('tripDays').textContent = days;
+            document.getElementById('tripTravelers').textContent = tripFormData.travelers;
+            
+            const budgetPerDay = { budget: 40, standard: 100, luxury: 250 };
+            const totalBudget = days * budgetPerDay[tripFormData.budget] * tripFormData.travelers;
+            document.getElementById('tripBudget').textContent = `$${totalBudget.toLocaleString()}`;
+            
+            const styleTagsContainer = document.getElementById('styleTags');
+            styleTagsContainer.innerHTML = `
+                <div class="styles-label">Your travel styles:</div>
+                <div class="styles-list">
+                    ${tripFormData.styles.map(style => `<span class="style-tag ${style}">${style.charAt(0).toUpperCase() + style.slice(1)}</span>`).join('')}
+                </div>
+            `;
+            
+            generateDayByDay(destination, days);
+            generateHotelsResults(destination);
+            generateRestaurantsResults(destination);
+            generateAttractionsResults(destination);
+            
+            document.getElementById('step3').style.display = 'none';
+            document.getElementById('itineraryResults').style.display = 'block';
+            
+            let highlights = destination.attractions.length + destination.hotels.length;
+            document.getElementById('tripHighlights').textContent = highlights;
+
+            initBookingButtons(); 
+        }
+
+        function generateDayByDay(destination, days) {
+            const container = document.getElementById('dayByDayContent');
+            let html = '';
+
+            // เลือกว่าทริปนี้จะพักโรงแรมไหน (เลือก 1 โรงแรมตาม Budget เป็นหลัก)
+            let filteredHotels = destination.hotels.filter(h => {
+                if (tripFormData.budget === 'budget') return h.budgetCategory === 'budget' || h.budgetCategory === 'standard';
+                if (tripFormData.budget === 'standard') return h.budgetCategory === 'standard' || h.budgetCategory === 'luxury';
+                return h.budgetCategory === 'luxury';
+            });
+            if (filteredHotels.length === 0) filteredHotels = destination.hotels;
+            const mainHotel = filteredHotels[0];
+
+            for (let i = 1; i <= days; i++) {
+                const restaurant = destination.restaurants[(i - 1) % destination.restaurants.length];
+                const attraction = destination.attractions[(i - 1) % destination.attractions.length];
+                
+                html += `
+                    <div class="day-card">
+                        <div class="day-header">
+                            <div class="day-number">Day ${i}</div>
+                            <div class="day-date">${formatDayDate(tripFormData.startDate, i - 1)}</div>
+                        </div>
+                        <div class="day-activities">
+                            <div class="activity morning">
+                                <div class="activity-time">Morning</div>
+                                <div class="activity-content">
+                                    <img src="${attraction.image}" alt="${attraction.name}">
+                                    <div class="activity-info">
+                                        <h4>${attraction.name}</h4>
+                                        <span class="activity-type">${attraction.type}</span>
+                                        <p>${attraction.duration} experience</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="activity afternoon">
+                                <div class="activity-time">Afternoon</div>
+                                <div class="activity-content">
+                                    <img src="${restaurant.image}" alt="${restaurant.name}">
+                                    <div class="activity-info">
+                                        <h4>Lunch at ${restaurant.name}</h4>
+                                        <span class="activity-type">${restaurant.cuisine}</span>
+                                        <p>${restaurant.priceRange} • ★ ${restaurant.rating}</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="activity evening">
+                                <div class="activity-time">Evening</div>
+                                <div class="activity-content">
+                                    <img src="${mainHotel.image}" alt="${mainHotel.name}">
+                                    <div class="activity-info">
+                                        <h4>Relax at ${mainHotel.name}</h4>
+                                        <span class="activity-type">${mainHotel.propertyType}</span>
+                                        <p>$${mainHotel.price}/night</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+            container.innerHTML = html;
+        }
+
+        function generateHotelsResults(destination) {
+            const container = document.getElementById('hotelsResults');
+            let filteredHotels = destination.hotels.filter(h => {
+                if (tripFormData.budget === 'budget') return h.budgetCategory === 'budget' || h.budgetCategory === 'standard';
+                if (tripFormData.budget === 'standard') return h.budgetCategory === 'standard' || h.budgetCategory === 'luxury';
+                return h.budgetCategory === 'luxury';
+            });
+            if (filteredHotels.length === 0) filteredHotels = destination.hotels;
+            
+            container.innerHTML = filteredHotels.map(hotel => `
+                <div class="result-card hotel-result">
+                    <div class="result-image">
+                        <img src="${hotel.image}" alt="${hotel.name}">
+                        <span class="result-badge ${hotel.budgetCategory}">${hotel.propertyType}</span>
+                    </div>
+                    <div class="result-content">
+                        <h3>${hotel.name}</h3>
+                        <div class="result-rating"><span>★ ${hotel.rating}</span></div>
+                        <div class="result-price">$${hotel.price}<span>/night</span></div>
+                        <button class="btn-agoda" onclick="window.open('${hotel.agodaUrl}', '_blank')">
+                            Book on Agoda
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function generateRestaurantsResults(destination) {
+            const container = document.getElementById('restaurantsResults');
+            container.innerHTML = destination.restaurants.map(restaurant => `
+                <div class="result-card restaurant-result">
+                    <div class="result-image"><img src="${restaurant.image}" alt="${restaurant.name}"></div>
+                    <div class="result-content">
+                        <h3>${restaurant.name}</h3>
+                        <span class="result-cuisine">${restaurant.cuisine}</span>
+                        <div class="result-meta">
+                            <div class="result-rating"><span>★ ${restaurant.rating}</span></div>
+                            <span class="result-price-range">${restaurant.priceRange}</span>
+                        </div>
+                        <button class="btn-reserve-result">Reserve Table</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function generateAttractionsResults(destination) {
+            const container = document.getElementById('attractionsResults');
+            let filteredAttractions = tripFormData.styles.length > 0 
+                ? destination.attractions.filter(a => tripFormData.styles.includes(a.tag))
+                : destination.attractions;
+            if (filteredAttractions.length === 0) filteredAttractions = destination.attractions;
+            
+            container.innerHTML = filteredAttractions.map(attraction => `
+                <div class="result-card attraction-result">
+                    <div class="result-image">
+                        <img src="${attraction.image}" alt="${attraction.name}">
+                        <span class="result-badge">${attraction.type}</span>
+                    </div>
+                    <div class="result-content">
+                        <h3>${attraction.name}</h3>
+                        <span class="result-duration">${attraction.duration}</span>
+                        <button class="btn-add-itinerary">Add to Itinerary</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function switchTab(event, tabId) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            if(event && event.target) event.target.classList.add('active');
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+        }
+
+        function editItinerary() {
+          document.getElementById('itineraryResults').style.display = 'none';
+          document.getElementById('step3').style.display = 'none';
+          showStep(2);
+          document.getElementById('trip-planner').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function downloadItinerary() {
+            Swal.fire({ icon: 'info', title: 'Coming Soon!', text: 'PDF download feature will be available in the next update.', confirmButtonColor: '#8B9A6D' }); 
+        }
+
+        function shareItinerary() {
+            if (navigator.share) {
+                navigator.share({ title: 'My Thailand Trip', text: 'Check out my itinerary!', url: window.location.href });
+            } else { 
+                Swal.fire({ icon: 'success', title: 'Shared!', text: 'Link copied to clipboard!', timer: 1500, showConfirmButton: false }); 
+            }
+        }
+
+        // =========================================
+        // LOGIN, BOOKING & CART LOGIC
+        // =========================================
+        let isLoggedIn = false;
+        let userEmail = "";
+        let tempBookingData = {}; 
+        let cartItems = []; // สร้าง Array เก็บของในรถเข็น
+
+        function openAuthModal() {
+            if(!isLoggedIn) {
+                document.getElementById('authModal').classList.add('show');
+            } else {
+                isLoggedIn = false; userEmail = "";
+                document.getElementById('navAuthBtn').textContent = "Sign In";
+                Swal.fire({ icon: 'success', title: 'Logged Out', text: 'You have successfully logged out.', timer: 1500, showConfirmButton: false });
+            }
+        }
+
+        function closeAuthModal() { document.getElementById('authModal').classList.remove('show'); }
+
+        function simulateLogin() {
+            const emailInput = document.getElementById('authEmail').value;
+            if(emailInput.includes('@')) {
+                isLoggedIn = true; userEmail = emailInput;
+                document.getElementById('navAuthBtn').textContent = "My Profile";
+                closeAuthModal(); 
+                Swal.fire({ icon: 'success', title: 'Welcome!', text: `Welcome back, ${emailInput.split('@')[0]}!`, timer: 1500, showConfirmButton: false });
+            } else { 
+                Swal.fire({ icon: 'error', title: 'Invalid Email', text: 'Please enter a valid email address.', confirmButtonColor: '#8B9A6D' }); 
+            }
+        }
+
+        function initBookingButtons() {
+            document.querySelectorAll('.btn-reserve-result').forEach(btn => {
+                btn.removeEventListener('click', bookingHandlerRestaurant);
+                btn.addEventListener('click', bookingHandlerRestaurant);
+            });
+            document.querySelectorAll('.btn-add-itinerary').forEach(btn => {
+                btn.removeEventListener('click', bookingHandlerAttraction);
+                btn.addEventListener('click', bookingHandlerAttraction);
+            });
+            const bookTripBtn = document.querySelector('.btn-book-trip');
+            if (bookTripBtn) {
+                bookTripBtn.removeEventListener('click', bookingHandlerTrip);
+                bookTripBtn.addEventListener('click', bookingHandlerTrip);
+            }
+        }
+
+        function bookingHandlerRestaurant(e) {
+            const card = e.currentTarget.closest('.result-content');
+            const name = card.querySelector('h3').textContent;
+            let priceText = card.querySelector('.result-price-range').textContent.trim();
+            let price = priceText.length === 1 ? 20 : priceText.length === 2 ? 40 : priceText.length === 3 ? 80 : 150;
+            openModal('restaurant', name, price);
+        }
+
+        function bookingHandlerAttraction(e) {
+            const card = e.currentTarget.closest('.result-content');
+            const name = card.querySelector('h3').textContent;
+            openModal('attraction', name, 30); 
+        }
+
+        function bookingHandlerTrip(e) {
+            let tripPrice = parseInt(document.getElementById('tripBudget').textContent.replace(/[^0-9]/g, ''));
+            openModal('trip', 'Custom Thailand Itinerary', tripPrice);
+        }
+
+        function openModal(type, itemName, price) {
+            if(!isLoggedIn) {
+                Swal.fire({ icon: 'info', title: 'Sign In Required', text: 'Please Sign In or Create an Account to make a booking.', confirmButtonColor: '#8B9A6D' }).then(() => { openAuthModal(); }); 
+                return;
+            }
+
+            tempBookingData = { type, itemName, price }; 
+            const modal = document.getElementById('actionModal');
+            const dynamicInputs = document.getElementById('dynamicFormInputs');
+            
+            document.getElementById('modalFormTitle').textContent = type === 'restaurant' ? 'Reserve a Table' : 'Add to Cart';
+            document.getElementById('modalFormItem').textContent = itemName;
+            document.getElementById('modalFormPrice').textContent = `($${price})`;
+
+            let defaultCheckIn = tripFormData.startDate || '';
+            let defaultCheckOut = tripFormData.endDate || '';
+            let defaultGuests = tripFormData.travelers || 2;
+
+            let inputsHTML = '';
+            if (type === 'restaurant') {
+                inputsHTML = `
+                    <div class="modal-input-group"><label>Date</label><input type="date" id="bookDate1" value="${defaultCheckIn}" required></div>
+                    <div class="modal-input-group"><label>Time</label><input type="time" id="bookTime" value="19:00" required></div>
+                    <div class="modal-input-group"><label>Party Size</label><input type="number" id="bookGuests" min="1" value="${defaultGuests}" required></div>
+                `;
+            } else if (type === 'trip') {
+                inputsHTML = `<p style="color:var(--text-light); font-size:0.9rem;">Your full itinerary details will be saved to your account and added to your cart.</p>`;
+            } else if (type === 'attraction') {
+                 inputsHTML = `
+                    <div class="modal-input-group"><label>Date</label><input type="date" id="bookDate1" value="${defaultCheckIn}" required></div>
+                    <div class="modal-input-group"><label>Number of Tickets</label><input type="number" id="bookGuests" min="1" value="${defaultGuests}" required></div>
+                `;
+            }
+            
+            dynamicInputs.innerHTML = inputsHTML;
+            document.querySelectorAll('.modal-state').forEach(el => el.classList.remove('active'));
+            document.getElementById('modalForm').classList.add('active');
+            modal.classList.add('show');
+            
+            const today = new Date().toISOString().split('T')[0];
+            const bd1 = document.getElementById('bookDate1');
+            if (bd1) bd1.setAttribute('min', today);
+        }
+
+        function processBooking() {
+            const d1 = document.getElementById('bookDate1');
+            if(d1 && !d1.value) { 
+                Swal.fire({ icon: 'warning', title: 'Missing Info', text: 'Please select a date.', confirmButtonColor: '#8B9A6D' }); 
+                return; 
+            }
+
+            document.getElementById('modalForm').classList.remove('active');
+            document.getElementById('modalLoading').classList.add('active');
+
+            setTimeout(() => {
+                document.getElementById('modalLoading').classList.remove('active');
+                document.getElementById('modalSuccess').classList.add('active');
+                
+                let receiptHTML = `
+                    <div class="receipt-row"><span>Item:</span> <span>${tempBookingData.itemName}</span></div>
+                    <div class="receipt-row"><span>Account:</span> <span>${userEmail}</span></div>
+                    <div class="receipt-row total"><span>Added to cart:</span> <span>$${tempBookingData.price}</span></div>
+                `;
+                document.getElementById('receiptBox').innerHTML = receiptHTML;
+                
+                // เพิ่มของลง Array รถเข็น
+                cartItems.push({
+                    name: tempBookingData.itemName,
+                    price: tempBookingData.price,
+                    type: tempBookingData.type
+                });
+                renderCart(); // สั่งให้อัปเดต UI รถเข็น
+            }, 1200);
+        }
+
+        function closeModal() { document.getElementById('actionModal').classList.remove('show'); }
+
+        // =========================================
+        // CART & PAYMENT SYSTEM
+        // =========================================
+        function renderCart() {
+            const floatingCart = document.getElementById('floatingCart');
+            const totalDisplay = document.getElementById('cartTotal');
+            const container = document.getElementById('cartItemsContainer');
+            const modalTotalDisplay = document.getElementById('cartModalTotal');
+            
+            // คำนวณราคาทั้งหมดใน Array
+            let totalCost = cartItems.reduce((sum, item) => sum + item.price, 0);
+            
+            totalDisplay.textContent = `$${totalCost.toLocaleString()}`;
+            modalTotalDisplay.textContent = `$${totalCost.toLocaleString()}`;
+
+            // สร้าง HTML รายการในรถเข็น
+            if (cartItems.length === 0) {
+                container.innerHTML = '<div class="empty-cart-msg">Your cart is empty. Add some experiences!</div>';
+                floatingCart.classList.remove('visible');
+                closeCartModal(); // ปิดรถเข็นถ้าไม่มีของ
+            } else {
+                floatingCart.classList.add('visible');
+                container.innerHTML = cartItems.map((item, index) => `
+                    <div class="cart-item-row">
+                        <div class="cart-item-info">
+                            <span class="cart-item-type">${item.type}</span>
+                            <span class="cart-item-name">${item.name}</span>
+                        </div>
+                        <div class="cart-item-price-wrapper">
+                            <span class="cart-item-price">$${item.price}</span>
+                            <button class="btn-remove-item" onclick="removeCartItem(${index})" title="Remove item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function removeCartItem(index) {
+            cartItems.splice(index, 1); // ลบไอเทมออกจาก Array ตาม index
+            renderCart(); // อัปเดตหน้าจอใหม่
+        }
+
+        function clearCart() {
+            cartItems = [];
+            renderCart();
+        }
+
+        function openCartModal() {
+            if(cartItems.length > 0) {
+                document.getElementById('cartDetailModal').classList.add('show');
+            }
+        }
+
+        function closeCartModal() {
+            document.getElementById('cartDetailModal').classList.remove('show');
+        }
+
+        function processPayment() {
+            if(cartItems.length === 0) return;
+            
+            // ปิดหน้าต่างรถเข็น
+            closeCartModal();
+
+            // จำลองการโหลดจ่ายเงินด้วย SweetAlert
+            Swal.fire({
+                title: 'Processing Payment...',
+                html: 'Connecting to secure gateway.',
+                allowOutsideClick: false,
+                didOpen: () => { Swal.showLoading(); }
+            });
+
+            setTimeout(() => {
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Payment Successful!',
+                    text: 'Your booking confirmation has been sent to ' + userEmail,
+                    confirmButtonColor: '#8B9A6D'
+                }).then(() => {
+                    clearCart(); // ล้างรถเข็นหลังจ่ายเงินสำเร็จ
+                });
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
